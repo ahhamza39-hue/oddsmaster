@@ -7,76 +7,116 @@
 <title>OddsMaster</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:#111c30;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:24px;font-weight:bold;color:#38d9a9}
-select,button{padding:10px;border:0;border-radius:8px}
-main{padding:18px;max-width:750px;margin:auto}
-h1{font-size:28px}
-.sub{color:#aab8ca}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
-.tabs button{background:#1c2a40;color:white}
-.tabs button.active{background:#087f5b}
-.match{background:#16243a;border:1px solid #293b55;border-radius:13px;padding:17px;margin:14px 0}
-.teams{font-size:17px;font-weight:bold;margin:10px 0}
-.odds{display:flex;gap:10px;margin-top:14px}
-.odd{flex:1;background:#243650;padding:13px;text-align:center;border-radius:9px}
-.odd strong{display:block;color:#38d9a9;font-size:20px}
-.note{font-size:12px;color:#aab8ca;margin-top:12px}
-footer{text-align:center;color:#8393a8;padding:25px}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#111a30;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#36e0a1}
+select,button{padding:11px;border-radius:8px;border:0}
+main{padding:20px;max-width:900px;margin:auto}
+h1{font-size:30px}
+.sub{color:#aab5ca}
+.panel{background:#151f36;padding:18px;border-radius:14px;margin-top:18px}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.filters select{flex:1;min-width:120px}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{padding:13px 8px;text-align:left;border-bottom:1px solid #293650}
+th{color:#9eacc5}
+.odds{color:#36e0a1;font-weight:bold}
+.best{background:#174a3b;padding:7px;border-radius:7px}
+button{background:#36e0a1;color:#071b15;font-weight:bold;cursor:pointer}
+footer{text-align:center;color:#8390a9;padding:30px}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">⚡ OddsMaster</div>
 <select id="lang" onchange="language()">
-<option value="fr">FR</option>
-<option value="en">EN</option>
+<option value="fr">🇫🇷 Français</option>
+<option value="en">🇬🇧 English</option>
 </select>
 </header>
+
 <main>
-<h1 id="title">Comparateur de cotes sportives</h1>
-<p class="sub" id="subtitle">Toutes les meilleures cotes au même endroit.</p>
-<div class="tabs">
-<button class="active" onclick="sport('Football',this)">⚽ Football</button>
-<button onclick="sport('Basketball',this)">🏀 Basket</button>
-<button onclick="sport('Tennis',this)">🎾 Tennis</button>
-<button onclick="sport('Rugby',this)">🏉 Rugby</button>
+<h1 id="title">Compare les meilleures cotes</h1>
+<p class="sub" id="subtitle">Toutes les opportunités sportives au même endroit.</p>
+
+<div class="panel">
+<h3 id="filters">Filtres</h3>
+<div class="filters">
+<select id="sport">
+<option>Football</option>
+<option>Basketball</option>
+<option>Tennis</option>
+<option>Rugby</option>
+<option>Hockey</option>
+<option>Baseball</option>
+</select>
+<select id="market">
+<option>Vainqueur du match</option>
+<option>Plus de 2,5 buts</option>
+<option>Moins de 2,5 buts</option>
+</select>
+<button onclick="compare()" id="search">Comparer</button>
 </div>
-<h2 id="sportTitle">Football</h2>
-<div class="match">
-<div class="sub">Match de démonstration</div>
-<div class="teams">Paris FC - Marseille</div>
-<div class="odds">
-<div class="odd">1<strong>2.10</strong></div>
-<div class="odd">N<strong>3.20</strong></div>
-<div class="odd">2<strong>2.80</strong></div>
 </div>
-<div class="note">Cotes fictives pour démonstration uniquement.</div>
+
+<div class="panel">
+<h3 id="matches">Exemple de comparaison</h3>
+<p class="sub" id="notice">Données de démonstration : ces cotes ne sont pas en direct.</p>
+<table>
+<thead>
+<tr>
+<th id="book">Site</th>
+<th id="home">Équipe A</th>
+<th id="draw">Nul</th>
+<th id="away">Équipe B</th>
+</tr>
+</thead>
+<tbody id="results"></tbody>
+</table>
 </div>
-<div class="match">
-<div class="sub">Match de démonstration</div>
-<div class="teams">Lyon - Lille</div>
-<div class="odds">
-<div class="odd">1<strong>1.95</strong></div>
-<div class="odd">N<strong>3.40</strong></div>
-<div class="odd">2<strong>3.10</strong></div>
-</div>
-<div class="note">Cotes fictives pour démonstration uniquement.</div>
+
+<div class="panel">
+<h3>⭐ Best Odds</h3>
+<p id="bestText">La meilleure cote disponible est mise en évidence.</p>
 </div>
 </main>
-<footer>OddsMaster © 2026 — Comparer avant de jouer.</footer>
+
+<footer>OddsMaster © 2026 — Compare. Analyse. Décide.</footer>
+
 <script>
-function sport(name,btn){
-document.getElementById('sportTitle').textContent=name;
-document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
+const data=[
+{name:"Bookmaker A",a:2.10,n:3.40,b:3.20},
+{name:"Bookmaker B",a:2.25,n:3.20,b:3.00},
+{name:"Bookmaker C",a:2.05,n:3.60,b:3.50}
+];
+
+function compare(){
+let maxA=Math.max(...data.map(x=>x.a));
+let maxN=Math.max(...data.map(x=>x.n));
+let maxB=Math.max(...data.map(x=>x.b));
+document.getElementById("results").innerHTML=data.map(x=>`
+<tr>
+<td>${x.name}</td>
+<td class="odds">${x.a}${x.a===maxA?' 🏆':''}</td>
+<td class="odds">${x.n}${x.n===maxN?' 🏆':''}</td>
+<td class="odds">${x.b}${x.b===maxB?' 🏆':''}</td>
+</tr>`).join("");
 }
 function language(){
-let en=document.getElementById('lang').value==='en';
-document.getElementById('title').textContent=en?'Sports odds comparison':'Comparateur de cotes sportives';
-document.getElementById('subtitle').textContent=en?'All the best odds in one place.':'Toutes les meilleures cotes au même endroit.';
+let en=document.getElementById("lang").value==="en";
+document.getElementById("title").textContent=en?"Compare the best odds":"Compare les meilleures cotes";
+document.getElementById("subtitle").textContent=en?"All sports opportunities in one place.":"Toutes les opportunités sportives au même endroit.";
+document.getElementById("filters").textContent=en?"Filters":"Filtres";
+document.getElementById("search").textContent=en?"Compare":"Comparer";
+document.getElementById("matches").textContent=en?"Sample comparison":"Exemple de comparaison";
+document.getElementById("notice").textContent=en?"Demo data: these odds are not live.":"Données de démonstration : ces cotes ne sont pas en direct.";
+document.getElementById("book").textContent=en?"Bookmaker":"Site";
+document.getElementById("home").textContent=en?"Team A":"Équipe A";
+document.getElementById("draw").textContent=en?"Draw":"Nul";
+document.getElementById("away").textContent=en?"Team B":"Équipe B";
+document.getElementById("bestText").textContent=en?"The best available odds are highlighted.":"La meilleure cote disponible est mise en évidence.";
 }
+compare();
 </script>
 </body>
 </html>
