@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OddsMaster</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#08111f;color:#f1f5f9;font-family:Arial,sans-serif}
+header{padding:22px;background:#101d30;border-bottom:1px solid #26364b}
+.logo{font-size:26px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#32d583}
+nav{display:flex;gap:18px;margin-top:18px;flex-wrap:wrap}
+nav a{color:#a7b6c9;text-decoration:none;font-size:13px}
+main{max-width:1000px;margin:auto;padding:22px}
+h1{font-size:32px}
+h2{font-size:19px}
+p{color:#9aabc0;line-height:1.5}
+.green{color:#32d583}
+.card{background:#101d30;border:1px solid #293b53;border-radius:14px;padding:17px;margin:16px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#172942;padding:13px;border-radius:10px}
+.stat strong{display:block;font-size:21px;margin-top:8px}
+input,select{background:#172942;border:1px solid #344963;color:white;padding:12px;border-radius:8px;width:100%;margin:5px 0}
+button{background:#32d583;color:#071a12;border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
+.match{border-top:1px solid #293b53;padding:16px 0}
+.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.odd{background:#172942;border-radius:9px;padding:12px;text-align:center}
+.odd small{display:block;color:#9aabc0}
+.odd strong{display:block;font-size:21px;margin:7px}
+.best{border:1px solid #32d583}
+.best strong{color:#32d583}
+.tag{color:#32d583;font-size:11px}
+.result{font-size:19px;font-weight:bold;color:#32d583;margin-top:15px}
+footer{text-align:center;padding:25px;color:#8294a9;font-size:12px}
+@media(max-width:550px){.stats{grid-template-columns:1fr 1fr}.odds{gap:5px}.odd{padding:8px 3px}.odd strong{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ODDS<span>MASTER</span></div>
+<div class="tag">EVERY ODDS. ONE PLACE.</div>
+<nav>
+<a href="#matches">Comparateur</a>
+<a href="#sports">Sports</a>
+<a href="#arbitrage">Arbitrage</a>
+<a href="#premium">Premium</a>
+</nav>
+</header>
+
+<main>
+<section>
+<p class="green">LE COMPARATEUR SPORTIF INTERNATIONAL</p>
+<h1>La meilleure cote.<br><span class="green">Au même endroit.</span></h1>
+<p>Compare les cotes sportives, identifie les meilleures opportunités et suis les variations depuis une seule plateforme.</p>
+</section>
+
+<div class="stats">
+<div class="stat"><small>Sports prévus</small><strong>10+</strong></div>
+<div class="stat"><small>Comparateur</small><strong>Multi-bookmakers</strong></div>
+<div class="stat"><small>Couverture</small><strong>Live + Pré-match</strong></div>
+</div>
+
+<section class="card" id="matches">
+<h2>Comparateur de cotes</h2>
+<p>Données fictives de démonstration</p>
+<input id="search" placeholder="Rechercher un match...">
+<select id="sport">
+<option value="Tous">Tous les sports</option>
+<option>Football</option>
+<option>Basketball</option>
+<option>Tennis</option>
+</select>
+<div id="matchList"></div>
+</section>
+
+<section class="card" id="sports">
+<h2>Nos sports</h2>
+<p>Football · Basketball · Tennis · Rugby · Hockey · Baseball · MMA · Boxe · Handball · E-sport</p>
+</section>
+
+<section class="card" id="arbitrage">
+<h2>Calculateur d'arbitrage</h2>
+<p>Simulation à deux issues. Entre les deux cotes et une mise totale.</p>
+<label>Cote numéro 1</label>
+<input id="c1" type="number" step="0.01" value="2.10">
+<label>Cote numéro 2</label>
+<input id="c2" type="number" step="0.01" value="2.10">
+<label>Mise totale en euros</label>
+<input id="mise" type="number" value="100">
+<button onclick="calculer()">Calculer</button>
+<div class="result" id="resultat"></div>
+</section>
+
+<section class="card" id="premium">
+<h2>OddsMaster Premium</h2>
+<h1 class="green">9,99 € / mois</h1>
+<p>Sans publicité, alertes avancées, historique des cotes et statistiques détaillées.</p>
+<p>Abonnement proposé à titre de démonstration. Aucun paiement n'est activé.</p>
+</section>
+
+<section class="card">
+<h2>Notre mission</h2>
+<p>Réunir les informations sur les cotes sportives du monde entier dans un comparateur simple, rapide et transparent.</p>
+</section>
+
+<div class="card">
+<p><strong>Information importante :</strong> les cotes affichées dans cette première version sont fictives. Elles ne représentent pas des offres réelles de bookmakers. Les données réelles nécessiteront une API autorisée et une vérification des règles applicables dans chaque pays.</p>
+</div>
+</main>
+
+<footer>ODDSMASTER © 2026 — Every Odds. One Place.</footer>
+
+<script>
+const matchs=[
+{sport:"Football",nom:"Paris FC - Lyon",type:"EN DIRECT",issues:[["Paris FC",2.14,"Bookmaker A"],["Nul",3.35,"Bookmaker B"],["Lyon",3.20,"Bookmaker C"]]},
+{sport:"Football",nom:"Real Madrid - Barcelone",type:"20:45",issues:[["Real Madrid",2.15,"Bookmaker A"],["Nul",3.60,"Bookmaker B"],["Barcelone",3.25,"Bookmaker C"]]},
+{sport:"Basketball",nom:"Lions - Tigers",type:"21:00",issues:[["Lions",1.82,"Bookmaker B"],["Tigers",2.08,"Bookmaker A"],["Autre",2.00,"Bookmaker C"]]},
+{sport:"Tennis",nom:"Joueur A - Joueur B",type:"DEMAIN",issues:[["Joueur A",1.95,"Bookmaker C"],["Joueur B",1.91,"Bookmaker A"],["Autre",2.00,"Bookmaker B"]]}
+];
+
+function afficher(){
+let recherche=document.getElementById("search").value.toLowerCase();
+let sport=document.getElementById("sport").value;
+let liste=matchs.filter(m=>(sport==="Tous"||m.sport===sport)&&m.nom.toLowerCase().includes(recherche));
+document.getElementById("matchList").innerHTML=liste.map(m=>{
+let max=Math.max(...m.issues.map(x=>x[1]));
+return `<div class="match">
+<div><strong>${m.nom}</strong><p>${m.sport} · ${m.type}</p></div>
+<div class="odds">${m.issues.map(x=>`
+<div class="odd ${x[1]===max?'best':''}">
+<small>${x[0]}</small><strong>${x[1].toFixed(2)}</strong>
+<small>${x[2]}</small>
+${x[1]===max?'<small class="tag">MEILLEURE COTE</small>':''}
+</div>`).join("")}</div></div>`;
+}).join("")||"<p>Aucun match trouvé.</p>";
+}
+
+document.getElementById("search").addEventListener("input",afficher);
+document.getElementById("sport").addEventListener("change",afficher);
+afficher();
+
+function calculer(){
+let a=Number(document.getElementById("c1").value);
+let b=Number(document.getElementById("c2").value);
+let m=Number(document.getElementById("mise").value);
+let r=document.getElementById("resultat");
+if(a<=1||b<=1||m<=0){r.textContent="Entre des valeurs valides.";return;}
+let total=1/a+1/b;
+let gain=m*(1/total-1);
+if(total<1){
+r.textContent="Arbitrage théorique : "+(100*(1-total)).toFixed(2)+" % · Résultat : "+gain.toFixed(2)+" €";
+}else{
+r.textContent="Pas d'arbitrage théorique avec ces deux cotes.";
+}
+}
+</script>
+</body>
+</html>
